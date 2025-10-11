@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameHub - 100+ Juegos Online Gratis</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #fff;
+        }
+
+        .ad-banner {
+            background: #1a1a2e;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 3px solid #16213e;
+        }
+
+        .ad-banner p {
+            color: #888;
+            font-size: 12px;
+        }
+
+        .ad-placeholder {
+            background: #0f3460;
+            padding: 60px 20px;
+            margin: 10px auto;
+            max-width: 728px;
+            border-radius: 8px;
+            border: 2px dashed #666;
+        }
+
+        header {
+            padding: 30px 20px;
+            text-align: center;
+            background: rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .tagline {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .search-container {
+            max-width: 600px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 15px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 50px;
+            outline: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .categories {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .category-btn {
+            padding: 10px 20px;
+            background: rgba(255,255,255,0.2);
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 25px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .category-btn:hover, .category-btn.active {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .games-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .game-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .game-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border-color: rgba(255,255,255,0.3);
+        }
+
+        .game-image {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3em;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-image::after {
+            content: '▶';
+            position: absolute;
+            font-size: 2em;
+            color: rgba(255,255,255,0.5);
+            transition: all 0.3s;
+        }
+
+        .game-card:hover .game-image::after {
+            color: rgba(255,255,255,0.9);
+            transform: scale(1.2);
+        }
+
+        .game-info {
+            padding: 15px;
+        }
+
+        .game-title {
+            font-size: 1.1em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .game-category {
+            font-size: 0.85em;
+            opacity: 0.7;
+            margin-bottom: 10px;
+        }
+
+        .game-rating {
+            color: #ffd700;
+        }
+
+        .sidebar-ad {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 160px;
+            background: rgba(0,0,0,0.5);
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px dashed #666;
+            text-align: center;
+        }
+
+        footer {
+            background: rgba(0,0,0,0.3);
+            padding: 30px 20px;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+            .sidebar-ad {
+                display: none;
+            }
+            .games-container {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Banner Superior - Espacio para Ads -->
+    <div class="ad-banner">
+        <div class="ad-placeholder">
+            <p>📢 ESPACIO PUBLICITARIO (728x90)</p>
+            <p>Google AdSense / Media.net / PropellerAds</p>
+        </div>
+    </div>
+
+    <header>
+        <h1>🎮 GameHub</h1>
+        <p class="tagline">100+ Juegos Online Gratis - Juega Ahora</p>
+    </header>
+
+    <div class="search-container">
+        <input type="text" class="search-box" id="searchBox" placeholder="🔍 Buscar juegos...">
+    </div>
+
+    <div class="categories">
+        <button class="category-btn active" data-category="all">Todos</button>
+        <button class="category-btn" data-category="accion">Acción</button>
+        <button class="category-btn" data-category="aventura">Aventura</button>
+        <button class="category-btn" data-category="deportes">Deportes</button>
+        <button class="category-btn" data-category="estrategia">Estrategia</button>
+        <button class="category-btn" data-category="puzzle">Puzzle</button>
+        <button class="category-btn" data-category="carreras">Carreras</button>
+        <button class="category-btn" data-category="multijugador">Multijugador</button>
+    </div>
+
+    <!-- Sidebar Ad -->
+    <div class="sidebar-ad">
+        <p style="color: #888; font-size: 12px;">ESPACIO PUBLICITARIO</p>
+        <p style="color: #666; font-size: 11px; margin-top: 40px;">160x600</p>
+        <p style="color: #666; font-size: 11px;">Banner Lateral</p>
+    </div>
+
+    <div class="games-container" id="gamesContainer"></div>
+
+    <footer>
+        <p>© 2025 GameHub - Todos los derechos reservados</p>
+        <p style="margin-top: 10px; opacity: 0.7;">Juega responsablemente | Contacto: info@gamehub.com</p>
+    </footer>
+
+    <script>
+        const games = [
+            // Multijugador
+            {name: 'Krunker.io', category: 'multijugador', icon: '🔫', rating: '★★★★★'},
+            {name: 'Shell Shockers', category: 'multijugador', icon: '🥚', rating: '★★★★★'},
+            {name: 'Zombs Royale', category: 'multijugador', icon: '🧟', rating: '★★★★☆'},
+            {name: 'Skribbl.io', category: 'multijugador', icon: '🎨', rating: '★★★★☆'},
+            {name: 'Among Us Online', category: 'multijugador', icon: '🚀', rating: '★★★★★'},
+            {name: 'Slither.io', category: 'multijugador', icon: '🐍', rating: '★★★★☆'},
+            {name: 'Agar.io', category: 'multijugador', icon: '⚪', rating: '★★★★☆'},
+            {name: 'Territorial.io', category: 'multijugador', icon: '🗺️', rating: '★★★★☆'},
+            
+            // Acción
+            {name: 'Super Smash Flash 2', category: 'accion', icon: '👊', rating: '★★★★★'},
+            {name: 'Bullet Force', category: 'accion', icon: '🎯', rating: '★★★★★'},
+            {name: 'Combat Reloaded', category: 'accion', icon: '💥', rating: '★★★★☆'},
+            {name: 'Pixel Gun 3D', category: 'accion', icon: '🔫', rating: '★★★★☆'},
+            {name: 'Zombie Survival', category: 'accion', icon: '🧟', rating: '★★★★☆'},
+            {name: 'Ninja Arashi', category: 'accion', icon: '🥷', rating: '★★★★☆'},
+            {name: 'Stickman Warriors', category: 'accion', icon: '🥊', rating: '★★★☆☆'},
+            {name: 'Bullet Bonanza', category: 'accion', icon: '💣', rating: '★★★★☆'},
+            
+            // Aventura
+            {name: 'Fireboy and Watergirl', category: 'aventura', icon: '🔥', rating: '★★★★★'},
+            {name: 'Vex 6', category: 'aventura', icon: '🏃', rating: '★★★★☆'},
+            {name: 'Red Ball 4', category: 'aventura', icon: '🔴', rating: '★★★★☆'},
+            {name: 'Bob the Robber', category: 'aventura', icon: '🦹', rating: '★★★★☆'},
+            {name: 'Adventure Capitalist', category: 'aventura', icon: '💰', rating: '★★★★☆'},
+            {name: 'Temple Run 2', category: 'aventura', icon: '🏃', rating: '★★★★★'},
+            {name: 'Subway Surfers', category: 'aventura', icon: '🚇', rating: '★★★★★'},
+            {name: 'Five Nights at Freddy\'s', category: 'aventura', icon: '🐻', rating: '★★★★☆'},
+            
+            // Deportes
+            {name: 'Basketball Stars', category: 'deportes', icon: '🏀', rating: '★★★★★'},
+            {name: 'Soccer Skills', category: 'deportes', icon: '⚽', rating: '★★★★☆'},
+            {name: 'Retro Bowl', category: 'deportes', icon: '🏈', rating: '★★★★★'},
+            {name: 'Tennis Masters', category: 'deportes', icon: '🎾', rating: '★★★☆☆'},
+            {name: 'Golf Battle', category: 'deportes', icon: '⛳', rating: '★★★★☆'},
+            {name: 'Volleyball Arena', category: 'deportes', icon: '🏐', rating: '★★★☆☆'},
+            {name: 'Baseball Pro', category: 'deportes', icon: '⚾', rating: '★★★☆☆'},
+            {name: 'Boxing Stars', category: 'deportes', icon: '🥊', rating: '★★★★☆'},
+            
+            // Estrategia
+            {name: 'Bloons TD 6', category: 'estrategia', icon: '🎈', rating: '★★★★★'},
+            {name: 'Plants vs Zombies', category: 'estrategia', icon: '🌻', rating: '★★★★★'},
+            {name: 'Kingdom Rush', category: 'estrategia', icon: '🏰', rating: '★★★★★'},
+            {name: 'Clash of Clans', category: 'estrategia', icon: '⚔️', rating: '★★★★★'},
+            {name: 'Age of War', category: 'estrategia', icon: '🗡️', rating: '★★★★☆'},
+            {name: 'Chess Online', category: 'estrategia', icon: '♟️', rating: '★★★★☆'},
+            {name: 'Battle for the Galaxy', category: 'estrategia', icon: '🛸', rating: '★★★★☆'},
+            {name: 'Stick War Legacy', category: 'estrategia', icon: '⚔️', rating: '★★★★☆'},
+            
+            // Puzzle
+            {name: '2048', category: 'puzzle', icon: '🔢', rating: '★★★★★'},
+            {name: 'Tetris', category: 'puzzle', icon: '🟦', rating: '★★★★★'},
+            {name: 'Candy Crush', category: 'puzzle', icon: '🍬', rating: '★★★★★'},
+            {name: 'Cut the Rope', category: 'puzzle', icon: '🐸', rating: '★★★★☆'},
+            {name: 'Sudoku', category: 'puzzle', icon: '🔢', rating: '★★★★☆'},
+            {name: 'Mahjong', category: 'puzzle', icon: '🀄', rating: '★★★☆☆'},
+            {name: 'Bubble Shooter', category: 'puzzle', icon: '⚪', rating: '★★★★☆'},
+            {name: 'Bejeweled', category: 'puzzle', icon: '💎', rating: '★★★★☆'},
+            
+            // Carreras
+            {name: 'Moto X3M', category: 'carreras', icon: '🏍️', rating: '★★★★★'},
+            {name: 'Hill Climb Racing', category: 'carreras', icon: '🚗', rating: '★★★★★'},
+            {name: 'Traffic Racer', category: 'carreras', icon: '🏎️', rating: '★★★★☆'},
+            {name: 'Drift Hunters', category: 'carreras', icon: '🏁', rating: '★★★★★'},
+            {name: 'Subway Surfers', category: 'carreras', icon: '🚇', rating: '★★★★★'},
+            {name: 'Jet Rush', category: 'carreras', icon: '✈️', rating: '★★★★☆'},
+            {name: 'BMX Master', category: 'carreras', icon: '🚴', rating: '★★★☆☆'},
+            {name: 'Boat Racing', category: 'carreras', icon: '🚤', rating: '★★★☆☆'},
+            
+            // Más juegos populares
+            {name: 'Minecraft Classic', category: 'aventura', icon: '⛏️', rating: '★★★★★'},
+            {name: 'Geometry Dash', category: 'accion', icon: '🔷', rating: '★★★★★'},
+            {name: 'Happy Wheels', category: 'accion', icon: '🦽', rating: '★★★★☆'},
+            {name: 'Run 3', category: 'aventura', icon: '🌌', rating: '★★★★☆'},
+            {name: 'Duck Life', category: 'aventura', icon: '🦆', rating: '★★★★☆'},
+            {name: 'Super Mario 64', category: 'aventura', icon: '🍄', rating: '★★★★★'},
+            {name: 'Sonic the Hedgehog', category: 'aventura', icon: '🦔', rating: '★★★★★'},
+            {name: 'Pac-Man', category: 'accion', icon: '👻', rating: '★★★★★'},
+            {name: 'Space Invaders', category: 'accion', icon: '👾', rating: '★★★★☆'},
+            {name: 'Flappy Bird', category: 'accion', icon: '🐦', rating: '★★★★☆'},
+            {name: 'Crossy Road', category: 'accion', icon: '🐔', rating: '★★★★☆'},
+            {name: 'Piano Tiles', category: 'puzzle', icon: '🎹', rating: '★★★★☆'},
+            {name: 'Stack', category: 'puzzle', icon: '📦', rating: '★★★★☆'},
+            {name: 'Fruit Ninja', category: 'accion', icon: '🍉', rating: '★★★★★'},
+            {name: 'Angry Birds', category: 'puzzle', icon: '🐦', rating: '★★★★★'},
+            {name: 'Temple Jump', category: 'aventura', icon: '🗿', rating: '★★★☆☆'},
+            {name: 'Stickman Hook', category: 'accion', icon: '🪝', rating: '★★★★☆'},
+            {name: 'Draw Climber', category: 'aventura', icon: '✏️', rating: '★★★☆☆'},
+            {name: 'Tower Defense', category: 'estrategia', icon: '🗼', rating: '★★★★☆'},
+            {name: 'Cookie Clicker', category: 'estrategia', icon: '🍪', rating: '★★★★☆'},
+            {name: 'Idle Miner', category: 'estrategia', icon: '⛏️', rating: '★★★★☆'},
+            {name: 'Little Alchemy', category: 'puzzle', icon: '🧪', rating: '★★★★☆'},
+            {name: 'Wordle', category: 'puzzle', icon: '📝', rating: '★★★★★'},
+            {name: 'Solitaire', category: 'puzzle', icon: '🃏', rating: '★★★★☆'},
+            {name: 'Minesweeper', category: 'puzzle', icon: '💣', rating: '★★★★☆'},
+            {name: 'Snake', category: 'accion', icon: '🐍', rating: '★★★★☆'},
+            {name: 'Pong', category: 'deportes', icon: '🏓', rating: '★★★☆☆'},
+            {name: 'Racing Limits', category: 'carreras', icon: '🚗', rating: '★★★★☆'},
+            {name: 'Bike Race', category: 'carreras', icon: '🏍️', rating: '★★★★☆'},
+            {name: 'Monster Truck', category: 'carreras', icon: '🚙', rating: '★★★★☆'},
+            {name: 'Rocket League', category: 'deportes', icon: '🚗', rating: '★★★★★'},
+            {name: 'Archery World Tour', category: 'deportes', icon: '🏹', rating: '★★★☆☆'},
+            {name: 'Pool 8 Ball', category: 'deportes', icon: '🎱', rating: '★★★★☆'},
+            {name: 'Bowling King', category: 'deportes', icon: '🎳', rating: '★★★☆☆'},
+            {name: 'Tank Trouble', category: 'accion', icon: '🔫', rating: '★★★★☆'},
+            {name: 'Bomb It', category: 'accion', icon: '💣', rating: '★★★★☆'},
+            {name: 'Strike Force Heroes', category: 'accion', icon: '🎖️', rating: '★★★★☆'},
+            {name: 'Earn to Die', category: 'accion', icon: '🚙', rating: '★★★★☆'},
+            {name: 'Burrito Bison', category: 'aventura', icon: '🐂', rating: '★★★★☆'},
+            {name: 'Learn to Fly', category: 'aventura', icon: '🐧', rating: '★★★★☆'},
+            {name: 'Electric Man', category: 'accion', icon: '⚡', rating: '★★★★☆'},
+            {name: 'Bloxorz', category: 'puzzle', icon: '🟦', rating: '★★★★☆'},
+            {name: 'Portal', category: 'puzzle', icon: '🔵', rating: '★★★★★'},
+            {name: 'Limbo', category: 'aventura', icon: '🕷️', rating: '★★★★★'},
+            {name: 'Braid', category: 'puzzle', icon: '⏰', rating: '★★★★☆'},
+            {name: 'The Impossible Quiz', category: 'puzzle', icon: '❓', rating: '★★★★☆'},
+            {name: 'Interactive Buddy', category: 'accion', icon: '🤜', rating: '★★★☆☆'}
+        ];
+
+        let filteredGames = [...games];
+
+        function renderGames(gamesToRender) {
+            const container = document.getElementById('gamesContainer');
+            container.innerHTML = '';
+            
+            gamesToRender.forEach(game => {
+                const card = document.createElement('div');
+                card.className = 'game-card';
+                card.innerHTML = `
+                    <div class="game-image">${game.icon}</div>
+                    <div class="game-info">
+                        <div class="game-title">${game.name}</div>
+                        <div class="game-category">${game.category.charAt(0).toUpperCase() + game.category.slice(1)}</div>
+                        <div class="game-rating">${game.rating}</div>
+                    </div>
+                `;
+                card.onclick = () => alert(`¡Jugando a ${game.name}!\n\nPara integrar los juegos reales, debes:\n1. Obtener URLs de juegos HTML5\n2. Usar iframes para embedar\n3. O enlazar a plataformas como CrazyGames, Poki, etc.`);
+                container.appendChild(card);
+            });
+        }
+
+        // Filtrar por categoría
+        document.querySelectorAll('.category-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                const category = this.dataset.category;
+                filteredGames = category === 'all' ? [...games] : games.filter(g => g.category === category);
+                renderGames(filteredGames);
+            });
+        });
+
+        // Búsqueda
+        document.getElementById('searchBox').addEventListener('input', function(e) {
+            const search = e.target.value.toLowerCase();
+            const results = filteredGames.filter(game => 
+                game.name.toLowerCase().includes(search)
+            );
+            renderGames(results);
+        });
+
+        // Render inicial
+        renderGames(games);
+    </script>
+</body>
+</html>
